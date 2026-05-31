@@ -89,4 +89,20 @@ class AuthController(BaseController):
             "logged out successfully.", "success", "auth.login"
         )
     
+    def editUsers(self,id):
+        user_data = self.user_model.find_by_id(id)
+        user_obj = User.from_db(user_data)
+        if request.method == "POST":
+            name, email = self.get_form_data("name","email")
+            password = request.form.get("password", "")
+            user_obj.name = name
+            user_obj.email = email
+            update_password = False
+            if password:
+                user_obj.set_password(password)
+                update_password = True
+            user_obj.update(user_id=id, update_password =update_password)
+            return redirect(url_for("auth.dashboard"))
+        
+        return render_template("edituser.html", user = user_data)
     
