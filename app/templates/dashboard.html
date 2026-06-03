@@ -23,8 +23,12 @@
                         {{user.email}}
                     </td>
                     <td>
-                        <a href="">edit</a>
-                        <a href="">delete</a>
+                        <a href="{{url_for('auth.editUsers', id= user.id)}}">Edit</a>
+                        <form action="{{url_for('auth.deleteUser', id = user.id)}}" method="POST", style="display: inline;">
+                            <button type="submit" onclick="return confirm('Are you sure?')">
+                                Delete
+                            </button>
+                        </form>
                     </td>
                 </tr>
             {% endfor %}
@@ -33,3 +37,4 @@
     <a href="{{url_for('auth.logout')}}">Logout</a>
 </body>
 </html>
+

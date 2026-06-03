@@ -1,6 +1,6 @@
-{% exetends "base.html" %}
+{% extends "base.html" %}
 {%block title%} Edit User {%endblock%}
-{%block maincontent%}
+{%block contents%}
 <form method="POST">
     <input type="text" name="name" value="{{user.name}}" placeholder="Name">
     <input type="email" name="email" value="{{user.email}}" placeholder="Email">

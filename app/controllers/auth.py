@@ -79,7 +79,7 @@ class AuthController(BaseController):
     
     # ------------------------------------------------------------
     def dashboard(self):
-        users = self.user_model.find_all_Users()
+        users = self.user_model.find_all()
         print(users)
         return render_template("dashboard.html", users = users)
     
@@ -104,5 +104,11 @@ class AuthController(BaseController):
             user_obj.update(user_id=id, update_password =update_password)
             return redirect(url_for("auth.dashboard"))
         
-        return render_template("edituser.html", user = user_data)
+        return render_template("edit_user.html", user = user_data)
+    
+    def deleteUser(self, id):
+        if request.method == "POST":
+            self.user_model.delete_by_id(id)
+
+        return redirect(url_for("auth.dashboard"))
     
